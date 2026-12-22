@@ -1,187 +1,38 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Message Sent | OTOMIEWO BRORIEN SYLVESTER</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --bg: #f1ece5;
-      --surface: #f1ece5;
-      --card: #1A1A28;
-      --accent: #000000;
-      --accent-dim: transparent;
-      --text: #000000;
-      --muted: #444444;
-      --border: #000000;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Inter', sans-serif;
-      font-size: 16px;
-      line-height: 1.6;
-      min-height: 100vh;
-      overflow-x: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 2rem;
-      position: relative;
-    }
-
-    /* NOISE OVERLAY */
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      opacity: 0.035;
-      z-index: 1;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    }
-
-    .glow {
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 600px;
-      height: 600px;
-      background: radial-gradient(circle, var(--accent-dim) 0%, transparent 70%);
-      filter: blur(60px);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .card {
-      position: relative;
-      z-index: 2;
-      max-width: 560px;
-      width: 100%;
-      text-align: center;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      padding: 4rem 3rem;
-    }
-
-    .check {
-      width: 64px;
-      height: 64px;
-      margin: 0 auto 2rem;
-      border-radius: 50%;
-      border: 1px solid var(--accent);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--accent);
-      font-size: 1.75rem;
-      animation: pop 0.5s ease;
-    }
-
-    @keyframes pop {
-      0% { transform: scale(0.6); opacity: 0; }
-      100% { transform: scale(1); opacity: 1; }
-    }
-
-    .section-label {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.75rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 1rem;
-      display: block;
-    }
-
-    h1 {
-      font-family: 'Inter', sans-serif;
-      font-weight: 600;
-      font-size: clamp(1.75rem, 4vw, 2.5rem);
-      margin-bottom: 1rem;
-      letter-spacing: -0.01em;
-    }
-
-    p.sub {
-      color: var(--muted);
-      font-size: 1rem;
-      margin-bottom: 2.5rem;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.85rem 1.75rem;
-      border-radius: 2px;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.85rem;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      text-decoration: none;
-      border: 1px solid var(--border);
-      color: var(--text);
-      transition: border-color 0.3s, transform 0.3s;
-    }
-
-    .btn:hover {
-      border-color: var(--accent);
-      transform: translateY(-2px);
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #f1ece5;
-      border-color: var(--accent);
-    }
-
-    .btn-primary:hover {
-      opacity: 0.9;
-    }
-
-    .actions {
-      display: flex;
-      gap: 1rem;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    footer {
-      position: fixed;
-      bottom: 1.5rem;
-      left: 0;
-      right: 0;
-      text-align: center;
-      font-size: 0.75rem;
-      color: var(--muted);
-      z-index: 2;
-    }
-  </style>
-</head>
-<body>
-  <div class="glow"></div>
-
-  <div class="card">
-    <img src="codexa-logo.png" alt="Codexa" style="height:28px;margin-bottom:2rem">
-    <div class="check">✓</div>
-    <span class="section-label">Message received</span>
-    <h1>Thanks for reaching out.</h1>
-    <p class="sub">Your message has come through successfully. I typically reply within 1–2 business days — looking forward to talking shop.</p>
-    <div class="actions">
-      <a href="index.html" class="btn btn-primary">Back to portfolio →</a>
-      <a href="mailto:bbrorien@gmail.com" class="btn">Email me directly</a>
-    </div>
-  </div>
-
-  <footer>© 2026 Otomiewo Brorien Sylvester. All rights reserved.</footer>
-</body>
-</html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Message Sent | OTOMIEWO BRORIEN SYLVESTER</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f0ede2;--ink:#000;--line:1px solid #0004}
+body{background:var(--bg);color:var(--ink);font:400 1rem/1.6 Figtree,system-ui,sans-serif}
+a{color:inherit}
+nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:.9rem 4vw;background:var(--bg);border-bottom:var(--line)}
+nav img{height:24px;display:block}nav .brand{display:flex;align-items:baseline;gap:.45rem;text-decoration:none}.brand span{font-weight:300;font-size:1.15rem;line-height:1;white-space:nowrap}
+nav div a{margin-left:1.2rem;text-decoration:none;font-weight:600}
+@media(max-width:480px){nav img{height:18px}.brand span{font-size:.85rem}nav .brand{gap:.3rem}nav div a{margin-left:.7rem}}
+main{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:6rem 5vw 3rem;overflow:hidden}
+.room{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#0008;stroke-width:1}
+.card{position:relative;max-width:560px;width:100%;text-align:center;background:var(--bg);border:2px solid var(--ink);border-radius:12px;padding:3rem 1.5rem;animation:in .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes in{from{opacity:0;transform:perspective(700px) translateZ(-500px)}}
+h1{font-weight:800;letter-spacing:-.035em;line-height:1.05;font-size:clamp(1.8rem,4.5vw,3.5rem);margin:.5rem 0 1rem}
+.label{font-weight:600}
+.btn{display:inline-block;font-weight:600;text-decoration:none;border:2px solid var(--ink);border-radius:99px;padding:.7rem 1.6rem;margin:1.5rem .25rem 0}
+.primary{background:var(--ink);color:var(--bg)}
+footer{overflow:hidden;padding:4rem 2vw 3rem;border-top:var(--line);text-align:center}
+#floor{font-weight:800;font-size:7.2vw;letter-spacing:-.04em;line-height:1}
+footer small{display:block;margin-top:1.5rem}
+@media(prefers-reduced-motion:reduce){.card{animation:none}}
+</style></head><body>
+<nav><a class="brand" href="index.html"><img src="codexa-logo.png" alt="Codexa"><span>by Obs</span></a><div><a href="index.html#work">Work</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></div></nav>
+<main>
+<svg class="room" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="580" y="324" width="441" height="252"/><rect x="480" y="267" width="639" height="366"/><rect x="337" y="185" width="927" height="530"/><rect x="128" y="65" width="1344" height="769"/><rect x="-174" y="-108" width="1949" height="1115"/><path d="M648 363L-720 -420"/><path d="M648 537L-720 1320"/><path d="M648 363L-720 -420"/><path d="M952 363L2320 -420"/><path d="M686 363L-340 -420"/><path d="M686 537L-340 1320"/><path d="M648 385L-720 -202"/><path d="M952 385L2320 -202"/><path d="M724 363L40 -420"/><path d="M724 537L40 1320"/><path d="M648 406L-720 15"/><path d="M952 406L2320 15"/><path d="M762 363L420 -420"/><path d="M762 537L420 1320"/><path d="M648 428L-720 232"/><path d="M952 428L2320 232"/><path d="M800 363L800 -420"/><path d="M800 537L800 1320"/><path d="M648 450L-720 450"/><path d="M952 450L2320 450"/><path d="M838 363L1180 -420"/><path d="M838 537L1180 1320"/><path d="M648 472L-720 668"/><path d="M952 472L2320 668"/><path d="M876 363L1560 -420"/><path d="M876 537L1560 1320"/><path d="M648 494L-720 885"/><path d="M952 494L2320 885"/><path d="M914 363L1940 -420"/><path d="M914 537L1940 1320"/><path d="M648 515L-720 1102"/><path d="M952 515L2320 1102"/><path d="M952 363L2320 -420"/><path d="M952 537L2320 1320"/><path d="M648 537L-720 1320"/><path d="M952 537L2320 1320"/></svg>
+<div class="card">
+<p class="label">Message received</p>
+<h1>Thanks for reaching out.</h1>
+<p>Your message has come through successfully. I typically reply within 1–2 business days — looking forward to talking shop.</p>
+<a href="index.html" class="btn primary">Back to portfolio →</a>
+<a href="mailto:bbrorien@gmail.com" class="btn">Email me directly</a>
+</div></main>
+<footer><div id="floor">OTOMIEWO BRORIEN<br>SYLVESTER</div><small>© 2026 Otomiewo Brorien Sylvester. All rights reserved.</small></footer>
+</body></html>
