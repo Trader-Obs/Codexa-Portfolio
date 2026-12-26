@@ -13,7 +13,190 @@ nav img{height:24px;display:block}nav .brand{display:flex;align-items:baseline;g
 .scene{height:900vh}#spiral{height:550vh}
 .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 canvas,#name{position:absolute;inset:0;width:100%;height:100%}
-video{position:absolute;left:50%;top:50%;width:min(100vw,100svh);aspect-ratio:1;translate:-50% -50%;-webkit-mask:linear-gradient(90deg,#0000,#000 8%,#000 92%,#0000),linear-gradient(#0000,#000 8%,#000 92%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 8%,#000 92%,#0000),linear-gradient(#0000,#000 8%,#000 92%,#0000);mask-composite:intersect}
+#vcss{position:absolute;left:50%;top:50%;width:min(100vw,100svh);aspect-ratio:1;translate:-50% -50%;overflow:hidden;contain:layout style paint;container-type:size;--p:0;-webkit-mask:linear-gradient(90deg,#0000,#000 8%,#000 92%,#0000),linear-gradient(#0000,#000 8%,#000 92%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 8%,#000 92%,#0000),linear-gradient(#0000,#000 8%,#000 92%,#0000);mask-composite:intersect;font-family:Figtree,system-ui,sans-serif;pointer-events:none}
+#vcss *{box-sizing:border-box}
+.vc-a{animation-duration:100s;animation-timing-function:linear;animation-fill-mode:both;animation-play-state:paused;animation-delay:calc(var(--p,0) * -99.99s)}
+/* 3D wireframe corridor */
+.vc-corridor{position:absolute;inset:0;perspective:42cqw;perspective-origin:50% 50%;will-change:transform,opacity;animation-name:vc-corridor}
+.vc-wall{position:absolute;transform-style:preserve-3d;backface-visibility:hidden}
+.vc-wall::before,.vc-wall::after{content:"";position:absolute;inset:0;will-change:transform}
+.vc-ceil{left:-10%;width:120%;height:140%;top:-20%;transform-origin:50% 0;transform:rotateX(-78deg)}
+.vc-floor{left:-10%;width:120%;height:140%;bottom:-20%;transform-origin:50% 100%;transform:rotateX(78deg)}
+.vc-left{top:-10%;height:120%;width:140%;left:-20%;transform-origin:0 50%;transform:rotateY(78deg)}
+.vc-right{top:-10%;height:120%;width:140%;right:-20%;transform-origin:100% 50%;transform:rotateY(-78deg)}
+.vc-ceil::before,.vc-floor::before{background:repeating-linear-gradient(90deg,#000c 0 1px,transparent 1px 14%),repeating-linear-gradient(0deg,#000c 0 1px,transparent 1px 14%);background-size:100% 100%}
+.vc-left::before,.vc-right::before{background:repeating-linear-gradient(0deg,#000c 0 1px,transparent 1px 14%),repeating-linear-gradient(90deg,#000c 0 1px,transparent 1px 14%);background-size:100% 100%}
+.vc-ceil::after{background:linear-gradient(180deg,rgba(250,190,130,.32),transparent 70%)}
+.vc-floor::after{background:linear-gradient(0deg,rgba(150,200,240,.35),transparent 65%)}
+.vc-left::after{background:linear-gradient(90deg,rgba(250,190,130,.28),transparent 70%)}
+.vc-right::after{background:linear-gradient(270deg,rgba(150,200,240,.34),transparent 70%)}
+.vc-grid-move-y{position:absolute;inset:-28% 0;background:repeating-linear-gradient(90deg,#000b 0 1.2px,transparent 1.2px 12.5%),repeating-linear-gradient(0deg,#000b 0 1.2px,transparent 1.2px 11%);will-change:transform}
+.vc-grid-move-x{position:absolute;inset:0 -28%;background:repeating-linear-gradient(0deg,#000b 0 1.2px,transparent 1.2px 12.5%),repeating-linear-gradient(90deg,#000b 0 1.2px,transparent 1.2px 11%);will-change:transform}
+.vc-ceil .vc-wall-inner,.vc-floor .vc-wall-inner{position:absolute;inset:0;overflow:hidden}
+.vc-left .vc-wall-inner,.vc-right .vc-wall-inner{position:absolute;inset:0;overflow:hidden}
+.vc-ceil::before,.vc-floor::before,.vc-left::before,.vc-right::before{display:none}
+.vc-ceil .vc-grid-move-y{animation-name:vc-flow-down}
+.vc-floor .vc-grid-move-y{animation-name:vc-flow-up}
+.vc-left .vc-grid-move-x{animation-name:vc-flow-right}
+.vc-right .vc-grid-move-x{animation-name:vc-flow-left}
+/* soft ambient glow inside video frame */
+.vc-glow{position:absolute;inset:0;background:radial-gradient(circle at 46% 34%,rgba(250,190,130,.38),transparent 42%),radial-gradient(circle at 60% 62%,rgba(145,205,245,.42),transparent 45%),radial-gradient(circle at 38% 66%,rgba(180,220,240,.22),transparent 40%);will-change:transform,opacity;animation-name:vc-glow}
+/* ceiling timestamps */
+.vc-tc{position:absolute;left:50%;top:50%;font:400 3.4cqw/1 ui-monospace,SFMono-Regular,Consolas,monospace;color:#111;letter-spacing:.08em;white-space:nowrap;transform-origin:center;will-change:transform,opacity;opacity:0}
+.vc-tc-1{animation-name:vc-tc-1}
+.vc-tc-2{animation-name:vc-tc-2}
+.vc-tc-3{animation-name:vc-tc-3}
+.vc-tc-4{animation-name:vc-tc-4}
+.vc-tc-5{animation-name:vc-tc-5}
+/* floor strips */
+.vc-strip{position:absolute;left:50%;top:50%;display:flex;align-items:center;justify-content:center;border-radius:1cqw;white-space:nowrap;transform-origin:50% 0;will-change:transform,opacity;opacity:0;box-shadow:0 2px 10px #0001}
+.vc-s1{width:14%;height:34%;background:linear-gradient(180deg,#f5f3ec,#e7e4db);border:1px solid #0003;color:#222;font-size:2.4cqw;font-weight:500;writing-mode:vertical-rl;animation-name:vc-s1}
+.vc-s2{width:14%;height:38%;background:linear-gradient(180deg,#dceeee,#eef3f2);border:1px solid #2b6b6b44;color:#1d3b3b;font-size:2.1cqw;font-weight:500;writing-mode:vertical-rl;animation-name:vc-s2}
+.vc-s3{width:13%;height:36%;background:linear-gradient(180deg,#d8eaee,#eaf4f6);border:1px solid #2b6b6b44;color:#244246;font-size:2.1cqw;font-weight:500;writing-mode:vertical-rl;animation-name:vc-s3}
+.vc-s4{width:15%;height:38%;background:linear-gradient(180deg,#18191b 0%,#26272b 52%,transparent 52%),linear-gradient(135deg,#2b2c32,#a97fb0,#69b4c4,#d89c68);border:1px solid #0005;color:#fff;font-size:2.4cqw;font-weight:800;writing-mode:vertical-rl;animation-name:vc-s4}
+.vc-s5{width:13%;height:34%;background:linear-gradient(180deg,#f6f4ec,#e6e3da);border:1px solid #0003;color:#222;font-size:2.1cqw;writing-mode:vertical-rl;animation-name:vc-s5}
+/* center Codexa screen */
+.vc-screen{position:absolute;left:50%;top:50%;width:38%;height:22%;border:3px solid #111;border-radius:1.4cqw;background:radial-gradient(circle at 22% 25%,rgba(255,214,160,.65),transparent 62%),radial-gradient(circle at 78% 78%,rgba(155,210,245,.68),transparent 62%),#f0ede2;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 24px #0001;transform:translate(-50%,-50%);will-change:transform,opacity;animation-name:vc-screen}
+.vc-screen-word{font-size:8cqw;font-weight:800;letter-spacing:-.045em;color:#000;line-height:1;animation-name:vc-screen-word}
+/* subtle pixel/dashed transition rim on right card */
+.vc-right-wire{position:absolute;left:53%;top:41%;width:35%;height:19.5%;border:1.5px solid #0007;border-radius:8px;box-shadow:inset 0 0 0 3px #f0ede2,inset 0 0 0 5px #0005;opacity:0;will-change:transform,opacity;animation-name:vc-right-wire}
+.vc-right-wire::before{content:"";position:absolute;inset:-14px -18px;border:1.5px solid #0006;border-radius:10px;background:repeating-linear-gradient(90deg,transparent 0 18%,#0004 18% 18.4%),repeating-linear-gradient(0deg,transparent 0 32%,#0004 32% 32.5%);z-index:-1}
+/* right final dark bezel card */
+.vc-right-card{position:absolute;left:53%;top:41%;width:35%;height:19.5%;background:#111;border-radius:.8cqw;padding:2.1% 2.1% 3.4%;box-shadow:0 12px 30px #0003;opacity:0;will-change:transform,opacity;animation-name:vc-right-card;display:flex;flex-direction:column}
+.vc-right-inner{flex:1;background:#f0ede2;border-radius:.4cqw;display:flex;align-items:center;justify-content:center;text-align:center;color:#000;font-weight:700;font-size:2.65cqw;line-height:1.18;letter-spacing:-.02em;padding:4%}
+.vc-bezel-dots{position:absolute;left:4.5%;bottom:4.8%;display:flex;gap:.55cqw}
+.vc-bezel-dots i{display:block;width:.75cqw;height:.75cqw;border-radius:50%;background:#6b6b66}
+/* left dashed wireframe placeholder */
+.vc-left-wire{position:absolute;left:8.5%;top:37.5%;width:39%;height:26%;border:1px dashed #0006;border-radius:1.6cqw;padding:2.4%;opacity:0;will-change:transform,opacity;animation-name:vc-left-wire}
+.vc-lw-head{height:38%;border:1px dashed #0005;border-radius:.9cqw;padding:4%;display:flex;flex-direction:column;justify-content:space-between}
+.vc-lw-pill{width:24%;height:32%;border:1px dashed #0005;border-radius:.5cqw}
+.vc-lw-line{height:0;border-top:1px dashed #0004;width:62%}
+.vc-lw-rows{margin-top:8%;display:flex;flex-direction:column;gap:14%}
+.vc-lw-rows span{display:block;height:0;border-top:1px dashed #0004}
+/* left final white request card */
+.vc-left-card{position:absolute;left:8.5%;top:37.5%;width:39%;height:26%;background:#f7f5ee;border-radius:1.6cqw;padding:2.4%;box-shadow:0 12px 34px #0002,0 1px 0 #fff inset;opacity:0;will-change:transform,opacity;animation-name:vc-left-card;display:flex;flex-direction:column;justify-content:space-between;color:#111}
+.vc-lc-head{background:#ebe8de;border-radius:.9cqw;padding:4.2% 5.2%}
+.vc-lc-head b{display:block;font-size:2.15cqw;font-weight:600;line-height:1.2}
+.vc-lc-head small{display:block;font-size:1.78cqw;color:#444;line-height:1.25;margin-top:1.5%}
+.vc-lc-list{padding:0 3%;display:flex;flex-direction:column;gap:2%}
+.vc-lc-list span{font-size:1.78cqw;color:#333;line-height:1.3;display:flex;align-items:center;gap:4%}
+.vc-lc-list span::before{content:"";width:.45cqw;height:.45cqw;border-radius:50%;background:#444;flex:none}
+.vc-lc-foot{padding:0 3% 1%;display:flex;align-items:center;justify-content:space-between;font-size:2.25cqw;font-weight:700;letter-spacing:-.02em}
+.vc-dots{display:flex;gap:.45cqw;align-items:center}
+.vc-dots i{display:block;width:.62cqw;height:.62cqw;border-radius:50%;background:#8e8c84}
+
+/* keyframes matching codexa.mp4 0s -> 12.4s */
+@keyframes vc-corridor{
+  0%{transform:scale(.18);opacity:.9}
+  8%{transform:scale(1);opacity:1}
+  50%{transform:scale(1.06);opacity:1}
+  58%{transform:scale(1.06);opacity:.65}
+  65%{transform:scale(1.06);opacity:.08}
+  70%,100%{transform:scale(1.06);opacity:0}
+}
+@keyframes vc-flow-down{0%{transform:translateY(-22%)}55%,100%{transform:translateY(22%)}}
+@keyframes vc-flow-up{0%{transform:translateY(22%)}55%,100%{transform:translateY(-22%)}}
+@keyframes vc-flow-right{0%{transform:translateX(-22%)}55%,100%{transform:translateX(22%)}}
+@keyframes vc-flow-left{0%{transform:translateX(22%)}55%,100%{transform:translateX(-22%)}}
+@keyframes vc-glow{
+  0%{opacity:0;transform:scale(.6)}
+  12%{opacity:1;transform:scale(1)}
+  58%{opacity:1;transform:translateX(0) scale(1)}
+  68%{opacity:.95;transform:translateX(14%) scale(.78)}
+  78%{opacity:.4;transform:translateX(18%) scale(.62)}
+  86%,100%{opacity:0;transform:translateX(18%) scale(.62)}
+}
+@keyframes vc-screen{
+  0%{opacity:.25;transform:translate(-50%,-50%) scale(.32)}
+  10%{opacity:1;transform:translate(-50%,-50%) scale(.72)}
+  15%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  50%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  63%{opacity:1;transform:translate(8%,-50%) scale(.78)}
+  68%{opacity:0;transform:translate(8%,-50%) scale(.74)}
+  100%{opacity:0;transform:translate(8%,-50%) scale(.74)}
+}
+@keyframes vc-screen-word{
+  0%,11%{opacity:0;transform:scale(.92)}
+  16%,44%{opacity:1;transform:scale(1)}
+  49%,100%{opacity:0;transform:scale(.98)}
+}
+/* ceiling timestamps flying past */
+@keyframes vc-tc-1{
+  0%,7%{opacity:0;transform:translate(-130%,-330%) scale(.45)}
+  14%{opacity:.95;transform:translate(-185%,-235%) scale(1)}
+  21%,100%{opacity:0;transform:translate(-260%,-130%) scale(1.75)}
+}
+@keyframes vc-tc-2{
+  0%,17%{opacity:0;transform:translate(-130%,-330%) scale(.45)}
+  24%{opacity:.95;transform:translate(-185%,-235%) scale(1)}
+  31%,100%{opacity:0;transform:translate(-260%,-130%) scale(1.75)}
+}
+@keyframes vc-tc-3{
+  0%,27%{opacity:0;transform:translate(-130%,-330%) scale(.45)}
+  34%{opacity:.95;transform:translate(-185%,-235%) scale(1)}
+  41%,100%{opacity:0;transform:translate(-260%,-130%) scale(1.75)}
+}
+@keyframes vc-tc-4{
+  0%,37%{opacity:0;transform:translate(-130%,-330%) scale(.45)}
+  44%{opacity:.95;transform:translate(-185%,-235%) scale(1)}
+  51%,100%{opacity:0;transform:translate(-260%,-130%) scale(1.75)}
+}
+@keyframes vc-tc-5{
+  0%,45%{opacity:0;transform:translate(-130%,-330%) scale(.45)}
+  52%{opacity:.95;transform:translate(-185%,-235%) scale(1)}
+  59%,100%{opacity:0;transform:translate(-260%,-130%) scale(1.75)}
+}
+/* floor strips flying forward */
+@keyframes vc-s1{
+  0%,6%{opacity:0;transform:translate(-50%,18%) perspective(300px) rotateX(62deg) scale(.28) rotate(180deg)}
+  14%{opacity:1;transform:translate(-50%,35%) perspective(300px) rotateX(55deg) scale(.68) rotate(180deg)}
+  26%{opacity:1;transform:translate(-50%,95%) perspective(300px) rotateX(48deg) scale(1.18) rotate(180deg)}
+  32%,100%{opacity:0;transform:translate(-50%,145%) perspective(300px) rotateX(44deg) scale(1.45) rotate(180deg)}
+}
+@keyframes vc-s2{
+  0%,28%{opacity:0;transform:translate(-52%,18%) perspective(300px) rotateX(62deg) scale(.32) rotate(180deg)}
+  36%{opacity:1;transform:translate(-58%,36%) perspective(300px) rotateX(56deg) scale(.72) rotate(180deg)}
+  48%{opacity:1;transform:translate(-72%,92%) perspective(300px) rotateX(48deg) scale(1.15) rotate(180deg)}
+  55%,100%{opacity:0;transform:translate(-86%,145%) perspective(300px) rotateX(44deg) scale(1.42) rotate(180deg)}
+}
+@keyframes vc-s3{
+  0%,29%{opacity:0;transform:translate(16%,18%) perspective(300px) rotateX(62deg) scale(.32) rotate(180deg)}
+  38%{opacity:1;transform:translate(22%,38%) perspective(300px) rotateX(56deg) scale(.72) rotate(180deg)}
+  50%{opacity:1;transform:translate(38%,96%) perspective(300px) rotateX(48deg) scale(1.15) rotate(180deg)}
+  58%,100%{opacity:0;transform:translate(52%,150%) perspective(300px) rotateX(44deg) scale(1.42) rotate(180deg)}
+}
+@keyframes vc-s4{
+  0%,31%{opacity:0;transform:translate(-150%,18%) perspective(300px) rotateX(62deg) scale(.32) rotate(180deg)}
+  40%{opacity:1;transform:translate(-172%,38%) perspective(300px) rotateX(56deg) scale(.72) rotate(180deg)}
+  50%{opacity:1;transform:translate(-210%,92%) perspective(300px) rotateX(48deg) scale(1.15) rotate(180deg)}
+  56%,100%{opacity:0;transform:translate(-240%,142%) perspective(300px) rotateX(44deg) scale(1.4) rotate(180deg)}
+}
+@keyframes vc-s5{
+  0%,14%{opacity:0;transform:translate(-50%,18%) perspective(300px) rotateX(62deg) scale(.3) rotate(180deg)}
+  21%{opacity:1;transform:translate(-50%,40%) perspective(300px) rotateX(55deg) scale(.7) rotate(180deg)}
+  30%{opacity:1;transform:translate(-50%,102%) perspective(300px) rotateX(48deg) scale(1.18) rotate(180deg)}
+  36%,100%{opacity:0;transform:translate(-50%,150%) perspective(300px) rotateX(44deg) scale(1.42) rotate(180deg)}
+}
+/* two end cards wireframes & materialize */
+@keyframes vc-right-wire{
+  0%,58%{opacity:0;transform:scale(1.08)}
+  64%,74%{opacity:1;transform:scale(1)}
+  80%,100%{opacity:0;transform:scale(.98)}
+}
+@keyframes vc-right-card{
+  0%,74%{opacity:0;transform:scale(.96)}
+  81%,100%{opacity:1;transform:scale(1)}
+}
+@keyframes vc-left-wire{
+  0%,56%{opacity:0;transform:translateX(-3%)}
+  63%,82%{opacity:1;transform:translateX(0)}
+  88%,100%{opacity:0;transform:translateX(0)}
+}
+@keyframes vc-left-card{
+  0%,82%{opacity:0;transform:translateY(4px) scale(.98)}
+  90%,100%{opacity:1;transform:translateY(0) scale(1)}
+}
+.flat #vcss{position:static;translate:none;display:block;margin:auto;--p:1}.flat .vc-a{animation-delay:-99.99s}
 #name{pointer-events:none;font-size:min(16vw,15vh);font-weight:800;letter-spacing:-.05em;line-height:.95;text-align:center}
 #name>*{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;font:inherit;letter-spacing:inherit;line-height:inherit;will-change:transform}
 #fx{pointer-events:none}
@@ -25,7 +208,6 @@ video{position:absolute;left:50%;top:50%;width:min(100vw,100svh);aspect-ratio:1;
 footer{perspective:600px;overflow:hidden;padding:4rem 2vw 3rem;border-top:var(--line);text-align:center}
 #floor{font-weight:800;font-size:7.2vw;letter-spacing:-.04em;line-height:1;transform-origin:50% 100%}
 .flat #film .pin{height:auto;overflow:visible}.flat canvas{display:none}
-.flat video{position:static;translate:none;display:block;margin:auto}
 .flat #name{position:static;height:auto;padding:7rem 0 2rem}.flat #name>*{position:static}
 .hint{position:absolute;bottom:4vh;width:100%;text-align:center;font-weight:600}
 h1,h2{font-weight:800;letter-spacing:-.035em;line-height:1.05;font-size:clamp(1.8rem,4.5vw,3.5rem)}
@@ -45,7 +227,40 @@ button{font:600 1rem Figtree,sans-serif;background:var(--ink);color:var(--bg);bo
 .flat .scene{height:auto}.flat #film .pin{position:static}.flat #spiral{display:none}
 </style></head><body>
 <nav><a class="brand" href="#film" style="margin:0"><img src="codexa-logo.png" alt="Codexa"><span>by Obs</span></a><div><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></div></nav>
-<div class="scene" id="film"><div class="pin"><canvas id="c" aria-hidden="true"></canvas><video id="v" src="codexa.mp4" muted playsinline preload="auto"></video><div id="name"><h1 aria-label="Otomiewo Brorien Sylvester"><span>OTOMIEWO</span><span>BRORIEN</span><span>SYLVESTER</span></h1><p>Web developer and designer</p></div><canvas id="fx" aria-hidden="true"></canvas><p class="hint">Scroll to enter</p></div></div>
+<div class="scene" id="film"><div class="pin"><canvas id="c" aria-hidden="true"></canvas><div id="vcss" aria-hidden="true">
+  <div class="vc-glow vc-a"></div>
+  <div class="vc-corridor vc-a">
+    <div class="vc-wall vc-ceil"><div class="vc-wall-inner"><div class="vc-grid-move-y vc-a"></div></div></div>
+    <div class="vc-wall vc-floor"><div class="vc-wall-inner"><div class="vc-grid-move-y vc-a"></div></div></div>
+    <div class="vc-wall vc-left"><div class="vc-wall-inner"><div class="vc-grid-move-x vc-a"></div></div></div>
+    <div class="vc-wall vc-right"><div class="vc-wall-inner"><div class="vc-grid-move-x vc-a"></div></div></div>
+  </div>
+  <div class="vc-tc vc-tc-1 vc-a">00:05</div>
+  <div class="vc-tc vc-tc-2 vc-a">00:10</div>
+  <div class="vc-tc vc-tc-3 vc-a">00:15</div>
+  <div class="vc-tc vc-tc-4 vc-a">00:25</div>
+  <div class="vc-tc vc-tc-5 vc-a">00:30</div>
+  <div class="vc-strip vc-s1 vc-a">Imagi… Ask y…</div>
+  <div class="vc-strip vc-s5 vc-a">agent to add CSS</div>
+  <div class="vc-strip vc-s4 vc-a">F… F… Thanks</div>
+  <div class="vc-strip vc-s2 vc-a">Shaders, 3.js. Anything abo…</div>
+  <div class="vc-strip vc-s3 vc-a">you very much.</div>
+  <div class="vc-screen vc-a"><span class="vc-screen-word vc-a">Codexa.</span></div>
+  <div class="vc-left-wire vc-a">
+    <div class="vc-lw-head"><div class="vc-lw-pill"></div><div class="vc-lw-line"></div></div>
+    <div class="vc-lw-rows"><span style="width:46%"></span><span style="width:58%"></span><span style="width:82%"></span></div>
+  </div>
+  <div class="vc-right-wire vc-a"></div>
+  <div class="vc-left-card vc-a">
+    <div class="vc-lc-head"><b>New request</b><small>Make checkout work on mobile</small></div>
+    <div class="vc-lc-list"><span>Designing the layout</span><span>Running security checks</span></div>
+    <div class="vc-lc-foot"><span>Obs is building</span><span class="vc-dots"><i></i><i></i><i></i></span></div>
+  </div>
+  <div class="vc-right-card vc-a">
+    <div class="vc-right-inner">Design it. Build it.<br>Secure it.</div>
+    <div class="vc-bezel-dots"><i></i><i></i><i></i></div>
+  </div>
+</div><div id="name"><h1 aria-label="Otomiewo Brorien Sylvester"><span>OTOMIEWO</span><span>BRORIEN</span><span>SYLVESTER</span></h1><p>Web developer and designer</p></div><canvas id="fx" aria-hidden="true"></canvas><p class="hint">Scroll to enter</p></div></div>
 <div class="scene" id="spiral"><div class="pin"><h2>Things I’ve built</h2><div id="world"></div></div></div>
 <section class="wrap" id="work"><h2>Swipe through the work</h2><div id="row"></div></section>
 <section class="wrap" id="about"><h2>Developer. Designer. Builder.</h2><p>I’m Otomiewo Brorien Sylvester, a web developer and cybersecurity student. I build digital products that look sharp and work reliably, from luxury brand landing pages to interactive concept builds.</p></section>
@@ -71,7 +286,8 @@ const rings=[-190,190].map(y=>{const r=document.createElement('div');r.className
 const boxes=P.map(p=>$('world').appendChild(make(p)));
 P.forEach(p=>$('row').append(make(p)));
 const prog=el=>clamp(-el.getBoundingClientRect().top/(el.offsetHeight-innerHeight));
-const v=$('v');
+const v=$('vcss');
+let vp=0;
 const c=$('c'),g=c.getContext('2d'),name=$('name');
 let mx=0,my=0,px=0,py=0;
 // the video's corridor, continued out to the edges of the screen
@@ -79,7 +295,7 @@ function room(now){
   const W=c.clientWidth,H=c.clientHeight,d=Math.min(devicePixelRatio||1,2);
   if(c.width!==Math.round(W*d)||c.height!==Math.round(H*d)){c.width=W*d;c.height=H*d}
   g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,W,H);
-  const S=Math.min(W,H),x=W/2+px,y=H/2+py,t=v.currentTime||0,a=1-clamp((t-6.5)/1.8);
+  const S=Math.min(W,H),x=W/2+px,y=H/2+py,t=vp*12.4,a=1-clamp((t-6.5)/1.8);
   [['150,200,240',-1],['250,190,130',1]].forEach(([col,s])=>{const gx=x+Math.sin(now/2600)*S*.25*s,gy=y+Math.cos(now/3400)*S*.18*s,r=g.createRadialGradient(gx,gy,0,gx,gy,S*.6);r.addColorStop(0,`rgba(${col},${.35*a})`);r.addColorStop(1,`rgba(${col},0)`);g.fillStyle=r;g.fillRect(0,0,W,H)});
   g.strokeStyle=`rgba(0,0,0,${.55*a})`;g.lineWidth=1;g.beginPath();
   const w0=S*.19,h0=w0*.57,flow=(t*.9+now/5000)%1,far=Math.max(W,H)/h0;
@@ -202,7 +418,8 @@ function draw(now){
   if($('film').getBoundingClientRect().bottom>0){room(now);title(f,now)}
   drop(f);
   floor();
-  if(v.duration&&!v.seeking){const t=clamp(f/.72)*(v.duration-.05);if(Math.abs(v.currentTime-t)>.02)v.currentTime=t}
+  vp=clamp(f/.72);
+  v.style.setProperty('--p',vp.toFixed(4));
   const s=prog($('spiral')), at=s*(P.length-1), R=Math.min(460,innerWidth*.55), k=Math.min(1,innerWidth/700);
   const enter=clamp((innerHeight-$('spiral').getBoundingClientRect().top)/innerHeight);
   $('world').style.opacity=enter;
@@ -211,13 +428,13 @@ function draw(now){
     const near=Math.cos(a*Math.PI/180);e.style.opacity=Math.max(.12,near);e.style.zIndex=Math.round(near*100)+100;e.style.pointerEvents=Math.abs(d)<.6?'auto':'none'});
   rings.forEach(r=>r.style.transform=`translateZ(${-R}px) translateY(${+r.dataset.y}px) rotateX(84deg) rotateZ(${s*360}deg) scale(${(R+180)/450})`);
 }
-if(matchMedia('(prefers-reduced-motion:reduce)').matches){document.body.classList.add('flat');v.controls=true}
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){document.body.classList.add('flat')}
 else{
   h1.style.opacity=0;
   Promise.all([document.fonts.load('800 100px Figtree'),logo.decode()]).catch(()=>{}).then(()=>{try{build()}catch(e){h1.style.opacity=1}});
   requestAnimationFrame(function loop(now){draw(now);requestAnimationFrame(loop)});
   addEventListener('pointermove',e=>{mx=(e.clientX/innerWidth-.5)*-24;my=(e.clientY/innerHeight-.5)*-24});
   addEventListener('pointermove',e=>{if(e.pointerType==='mouse')$('world').style.transform=`rotateY(${(e.clientX/innerWidth-.5)*5}deg)`});
-  addEventListener('touchstart',()=>v.play().then(()=>v.pause()).catch(()=>{}),{once:true});
+
 }
 </script></body></html>
