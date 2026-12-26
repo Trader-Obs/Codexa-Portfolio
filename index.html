@@ -13,7 +13,6 @@ nav img{height:24px;display:block}nav .brand{display:flex;align-items:baseline;g
 .scene{height:900vh}#spiral{height:550vh}
 .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 canvas,#name{position:absolute;inset:0;width:100%;height:100%}
-video{position:absolute;left:50%;top:50%;width:min(100vw,100svh);aspect-ratio:1;translate:-50% -50%;-webkit-mask:linear-gradient(90deg,#0000,#000 8%,#000 92%,#0000),linear-gradient(#0000,#000 8%,#000 92%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 8%,#000 92%,#0000),linear-gradient(#0000,#000 8%,#000 92%,#0000);mask-composite:intersect}
 #name{pointer-events:none;font-size:min(16vw,15vh);font-weight:800;letter-spacing:-.05em;line-height:.95;text-align:center}
 #name>*{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;font:inherit;letter-spacing:inherit;line-height:inherit;will-change:transform}
 #fx{pointer-events:none}
@@ -25,7 +24,7 @@ video{position:absolute;left:50%;top:50%;width:min(100vw,100svh);aspect-ratio:1;
 footer{perspective:600px;overflow:hidden;padding:4rem 2vw 3rem;border-top:var(--line);text-align:center}
 #floor{font-weight:800;font-size:7.2vw;letter-spacing:-.04em;line-height:1;transform-origin:50% 100%}
 .flat #film .pin{height:auto;overflow:visible}.flat canvas{display:none}
-.flat video{position:static;translate:none;display:block;margin:auto}
+
 .flat #name{position:static;height:auto;padding:7rem 0 2rem}.flat #name>*{position:static}
 .hint{position:absolute;bottom:4vh;width:100%;text-align:center;font-weight:600}
 h1,h2{font-weight:800;letter-spacing:-.035em;line-height:1.05;font-size:clamp(1.8rem,4.5vw,3.5rem)}
@@ -43,9 +42,19 @@ h1,h2{font-weight:800;letter-spacing:-.035em;line-height:1.05;font-size:clamp(1.
 input,textarea{display:block;width:100%;font:inherit;background:none;border:2px solid var(--ink);border-radius:10px;padding:.8rem 1rem;margin-top:1rem}
 button{font:600 1rem Figtree,sans-serif;background:var(--ink);color:var(--bg);border:0;border-radius:99px;padding:.8rem 1.8rem;margin-top:1rem}
 .flat .scene{height:auto}.flat #film .pin{position:static}.flat #spiral{display:none}
-</style></head><body>
+</style><link rel="stylesheet" href="smooth.css"><link rel="stylesheet" href="film.css"></head><body>
 <nav><a class="brand" href="#film" style="margin:0"><img src="codexa-logo.png" alt="Codexa"><span>by Obs</span></a><div><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></div></nav>
-<div class="scene" id="film"><div class="pin"><canvas id="c" aria-hidden="true"></canvas><video id="v" src="codexa.mp4" muted playsinline preload="auto"></video><div id="name"><h1 aria-label="Otomiewo Brorien Sylvester"><span>OTOMIEWO</span><span>BRORIEN</span><span>SYLVESTER</span></h1><p>Web developer and designer</p></div><canvas id="fx" aria-hidden="true"></canvas><p class="hint">Scroll to enter</p></div></div>
+<div class="scene" id="film"><div class="pin"><canvas id="c" aria-hidden="true"></canvas><div id="v" role="img" aria-label="Codexa. Design it. Build it. Secure it.">
+<div class="dot"></div>
+<div class="hall"><div class="cam"><div class="room"><div class="p ce"></div><div class="p wl"></div><div class="p wr"></div><div class="p fl"><div class="st s1">Shaders, 3.js, Anything an…</div><div class="st s2">very much.</div><div class="st s1" style="margin-top:100cqw">agents.md</div></div></div>
+<div class="tab">Thanks</div><div class="tab"></div><div class="scr grad"><b>Codexa.</b></div><div class="tm"><span>00:05
+00:10
+00:20
+00:25
+00:30</span></div></div></div>
+<div class="dust"></div>
+<div class="card"><div>New request<span>Make checkout work on mobile</span></div><p>• Designing the layout</p><p>• Running security checks</p><p class="end">Obs is building <span style="position:static">•••</span></p></div>
+<div class="dev"><div>Design it. Build it.<br>Secure it.</div><i>•••</i></div></div><div id="name"><h1 aria-label="Otomiewo Brorien Sylvester"><span>OTOMIEWO</span><span>BRORIEN</span><span>SYLVESTER</span></h1><p>Web developer and designer</p></div><canvas id="fx" aria-hidden="true"></canvas><p class="hint">Scroll to enter</p></div></div>
 <div class="scene" id="spiral"><div class="pin"><h2>Things I’ve built</h2><div id="world"></div></div></div>
 <section class="wrap" id="work"><h2>Swipe through the work</h2><div id="row"></div></section>
 <section class="wrap" id="about"><h2>Developer. Designer. Builder.</h2><p>I’m Otomiewo Brorien Sylvester, a web developer and cybersecurity student. I build digital products that look sharp and work reliably, from luxury brand landing pages to interactive concept builds.</p></section>
@@ -79,7 +88,7 @@ function room(now){
   const W=c.clientWidth,H=c.clientHeight,d=Math.min(devicePixelRatio||1,2);
   if(c.width!==Math.round(W*d)||c.height!==Math.round(H*d)){c.width=W*d;c.height=H*d}
   g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,W,H);
-  const S=Math.min(W,H),x=W/2+px,y=H/2+py,t=v.currentTime||0,a=1-clamp((t-6.5)/1.8);
+  const S=Math.min(W,H),x=W/2+px,y=H/2+py,t=+v.style.getPropertyValue('--t')||0,a=1-clamp((t-6.5)/1.8);
   [['150,200,240',-1],['250,190,130',1]].forEach(([col,s])=>{const gx=x+Math.sin(now/2600)*S*.25*s,gy=y+Math.cos(now/3400)*S*.18*s,r=g.createRadialGradient(gx,gy,0,gx,gy,S*.6);r.addColorStop(0,`rgba(${col},${.35*a})`);r.addColorStop(1,`rgba(${col},0)`);g.fillStyle=r;g.fillRect(0,0,W,H)});
   g.strokeStyle=`rgba(0,0,0,${.55*a})`;g.lineWidth=1;g.beginPath();
   const w0=S*.19,h0=w0*.57,flow=(t*.9+now/5000)%1,far=Math.max(W,H)/h0;
@@ -196,14 +205,19 @@ function drop(f){
   });
   $('flyw').style.transform=$('world').style.transform;
 }
+// glide towards the scroll position instead of jumping to it (raise GLIDE for softer, slower motion)
+const GLIDE=120;let fs=null,ss=null,last=0;
 function draw(now){
-  const f=prog($('film'));
+  const step=last?1-Math.exp(-(now-last)/GLIDE):1;last=now;
+  const ft=prog($('film')),st=prog($('spiral'));
+  fs=fs===null?ft:fs+(ft-fs)*step;ss=ss===null?st:ss+(st-ss)*step;
+  const f=fs;
   px+=(mx-px)*.06;py+=(my-py)*.06;v.style.transform=`translate(${px}px,${py}px)`;
   if($('film').getBoundingClientRect().bottom>0){room(now);title(f,now)}
   drop(f);
   floor();
-  if(v.duration&&!v.seeking){const t=clamp(f/.72)*(v.duration-.05);if(Math.abs(v.currentTime-t)>.02)v.currentTime=t}
-  const s=prog($('spiral')), at=s*(P.length-1), R=Math.min(460,innerWidth*.55), k=Math.min(1,innerWidth/700);
+  v.style.setProperty('--t',(clamp(f/.72)*12.4).toFixed(3));
+  const s=ss, at=s*(P.length-1), R=Math.min(460,innerWidth*.55), k=Math.min(1,innerWidth/700);
   const enter=clamp((innerHeight-$('spiral').getBoundingClientRect().top)/innerHeight);
   $('world').style.opacity=enter;
   boxes.forEach((e,i)=>{const d=i-at,a=d*60;
@@ -211,13 +225,12 @@ function draw(now){
     const near=Math.cos(a*Math.PI/180);e.style.opacity=Math.max(.12,near);e.style.zIndex=Math.round(near*100)+100;e.style.pointerEvents=Math.abs(d)<.6?'auto':'none'});
   rings.forEach(r=>r.style.transform=`translateZ(${-R}px) translateY(${+r.dataset.y}px) rotateX(84deg) rotateZ(${s*360}deg) scale(${(R+180)/450})`);
 }
-if(matchMedia('(prefers-reduced-motion:reduce)').matches){document.body.classList.add('flat');v.controls=true}
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){document.body.classList.add('flat')}
 else{
   h1.style.opacity=0;
   Promise.all([document.fonts.load('800 100px Figtree'),logo.decode()]).catch(()=>{}).then(()=>{try{build()}catch(e){h1.style.opacity=1}});
   requestAnimationFrame(function loop(now){draw(now);requestAnimationFrame(loop)});
   addEventListener('pointermove',e=>{mx=(e.clientX/innerWidth-.5)*-24;my=(e.clientY/innerHeight-.5)*-24});
   addEventListener('pointermove',e=>{if(e.pointerType==='mouse')$('world').style.transform=`rotateY(${(e.clientX/innerWidth-.5)*5}deg)`});
-  addEventListener('touchstart',()=>v.play().then(()=>v.pause()).catch(()=>{}),{once:true});
 }
 </script></body></html>

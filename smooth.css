@@ -1,0 +1,8 @@
+/* keep moving layers on the GPU so they are not repainted every frame */
+#v,#world,#flyw,.box,.ring,#floor{will-change:transform}
+#v{backface-visibility:hidden}
+.box{backface-visibility:hidden}
+/* stop each pinned scene's painting from affecting the rest of the page */
+.pin{contain:layout paint}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
